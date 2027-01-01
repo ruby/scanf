@@ -756,7 +756,13 @@ class String
     final = []
     begin
       current = str.scanf(fs)
-      final.push(yield(current)) unless current.empty?
+      unless current.empty?
+        if block_given?
+          final.push(yield(current))
+        else
+          final.concat(current)
+        end
+      end
       str = fs.string_left
     end until current.empty? || str.empty?
     return final

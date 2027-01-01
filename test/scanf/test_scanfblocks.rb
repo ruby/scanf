@@ -50,6 +50,22 @@ alias set_up setup
     assert_equal("abc".scanf("") {}, [])
   end
 
+  def test_block_scanf_without_block
+    assert_equal([123, 456], "123 456".block_scanf("%d"))
+  end
+
+  def test_block_scanf_without_block_collects_partial_matches
+    assert_equal(["a", 1, "b"], "a 1 b".block_scanf("%s%d"))
+  end
+
+  def test_block_scanf_without_block_when_nothing_matches
+    assert_equal([], "x 456".block_scanf("%d"))
+  end
+
+  def test_block_scanf_keeps_each_block_result
+    assert_equal([[123], [456]], "123 456".block_scanf("%d") { |match| match })
+  end
+
   def test_io1
     fn = "#{Dir.tmpdir}/iotest.dat.#{$$}"
     File.open(fn, "w") { |fh| fh.puts(@str) }
